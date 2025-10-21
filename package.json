@@ -1,0 +1,23 @@
+{
+  "name": "estheraduo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run tailwind:watch\" \"npm run shopify:dev\"",
+    "tailwind:watch": "npx tailwindcss -i ./src/tailwind.css -o ./assets/application.css --watch",
+    "tailwind:build": "npx tailwindcss -i ./src/tailwind.css -o ./assets/application.css --minify",
+    "shopify:dev": "shopify theme dev",
+    "build": "npm run tailwind:build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.18"
+  }
+}

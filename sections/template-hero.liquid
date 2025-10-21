@@ -1,0 +1,74 @@
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FRAMED IN ATTITUDE"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "DISCOVER MORE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Hero Banner" }
+  ]
+}
+{% endschema %}
+
+<section
+  class="relative flex items-center justify-center h-screen text-white bg-center bg-cover"
+  style="
+    background-image:
+      linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url('https://cdn.shopify.com/s/files/1/0947/7688/5625/files/hero-bg.jpg?v=1761071617');
+  "
+>
+  <div
+    class="absolute inset-0 bg-black/30"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="absolute bottom-[100px] z-10 text-center px-4 sm:px-8 md:px-12 {{ section.settings.text_alignment | prepend: 'text-' }}"
+  >
+    <h1 class="text-3xl md:text-4xl font-[500] tracking-wide mb-6 z-[2]">
+      {{ section.settings.heading }}
+    </h1>
+
+    {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+      <a
+        href="{{ section.settings.button_link }}"
+        class="inline-block bg-white/30 backdrop-blur border border-solid border-white text-white font-medium px-8 py-4 rounded-md shadow hover:bg-gray-100 transition text-base md:text-2xl hover:text-black"
+      >
+        {{ section.settings.button_label }}
+      </a>
+    {% endif %}
+  </div>
+</section>

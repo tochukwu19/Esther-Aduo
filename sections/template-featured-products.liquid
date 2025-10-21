@@ -1,0 +1,158 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<section class="product-slider-section py-12 md:py-16 lg:py-20 bg-white">
+  <div class="container mx-auto">
+    {% if section.settings.heading != blank %}
+      <h2 class="font-heading text-black text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-8 md:mb-12">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% assign featured_collection = collections['featured-products'] %}
+    
+    {% if featured_collection != blank and featured_collection.products.size > 0 %}
+      <div class="swiper product-swiper">
+        <div class="swiper-wrapper">
+          {% for product in featured_collection.products limit: section.settings.products_to_show %}
+            <div class="swiper-slide">
+              <div class="product-card group w-full">
+                <a href="{{ product.url }}" class="block relative overflow-hidden bg-gray-100 aspect-[3/4] mb-4">
+                  {% if product.featured_media %}
+                    {% assign second_image = product.media[1] %}
+                    
+                    {%- comment -%} Primary Image {%- endcomment -%}
+                    <img
+                      src="{{ product.featured_media | image_url: width: 600 }}"
+                      srcset="{{ product.featured_media | image_url: width: 300 }} 300w,
+                              {{ product.featured_media | image_url: width: 600 }} 600w,
+                              {{ product.featured_media | image_url: width: 900 }} 900w"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                      alt="{{ product.featured_media.alt | default: product.title | escape }}"
+                      class="w-full h-full object-cover transition-opacity duration-300 {% if second_image %}group-hover:opacity-0{% endif %}"
+                      loading="lazy"
+                    >
+                    
+                    {%- comment -%} Secondary Image on Hover {%- endcomment -%}
+                    {% if second_image %}
+                      <img
+                        src="{{ second_image | image_url: width: 600 }}"
+                        srcset="{{ second_image | image_url: width: 300 }} 300w,
+                                {{ second_image | image_url: width: 600 }} 600w,
+                                {{ second_image | image_url: width: 900 }} 900w"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        alt="{{ second_image.alt | default: product.title | escape }}"
+                        class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        loading="lazy"
+                      >
+                    {% endif %}
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+                  {% endif %}
+
+                  {%- comment -%} Sale Badge {%- endcomment -%}
+                  {% if product.compare_at_price > product.price %}
+                    <span class="absolute top-4 left-4 bg-red-600 text-white text-xs font-semibold px-3 py-1 uppercase tracking-wider">
+                      Sale
+                    </span>
+                  {% endif %}
+                </a>
+
+                <div class="product-info text-center">
+                  <h3 class="font-body text-black text-base md:text-lg mb-2 uppercase tracking-wide">
+                    <a href="{{ product.url }}" class="hover:text-gray-600 transition-colors">
+                      {{ product.title }}
+                    </a>
+                  </h3>
+                  
+                  <div class="product-price text-black text-sm md:text-lg">
+                    {% if product.compare_at_price > product.price %}
+                      <span class="text-red-600 font-semibold">
+                        {{ product.price | money }}
+                      </span>
+                      <span class="text-gray-400 line-through ml-2">
+                        {{ product.compare_at_price | money }}
+                      </span>
+                    {% else %}
+                      <span class="font-bold">
+                        {{ product.price | money }}
+                      </span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="text-center py-12">
+        <p class="text-gray-500">No products found in the featured-products collection.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const productSwiper = new Swiper('.product-swiper', {
+      slidesPerView: 1.5,
+      spaceBetween: 0,
+      grabCursor: true,
+      keyboard: {
+        enabled: true,
+      },
+      mousewheel: {
+        forceToAxis: true,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2.5,
+          spaceBetween: 0,
+        },
+        768: {
+          slidesPerView: 3.5,
+          spaceBetween: 0,
+        },
+        1024: {
+          slidesPerView: 4.5,
+          spaceBetween: 0,
+        },
+        1280: {
+          slidesPerView: 5,
+          spaceBetween: 0,
+        },
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Slider",
+  "tag": "section",
+  "class": "product-slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "label": "Number of products to show",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Slider"
+    }
+  ]
+}
+{% endschema %}
