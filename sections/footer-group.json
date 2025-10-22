@@ -14,16 +14,32 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "text_Hbc4Cy": {
-          "type": "text",
+        "link_list_WimqEe": {
+          "type": "link_list",
           "settings": {
-            "heading": "",
-            "subtext": ""
+            "heading": "Customer Care",
+            "menu": "customer-account-main-menu"
+          }
+        },
+        "link_list_UxQBxh": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Legal Area",
+            "menu": "footer"
+          }
+        },
+        "link_list_fgcty6": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Menu",
+            "menu": "main-menu"
           }
         }
       },
       "block_order": [
-        "text_Hbc4Cy"
+        "link_list_WimqEe",
+        "link_list_UxQBxh",
+        "link_list_fgcty6"
       ],
       "custom_css": [],
       "settings": {
