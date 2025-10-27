@@ -310,7 +310,7 @@
 
     {% sections 'header-group' %}
 
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    <main id="MainContent" class="{% unless template == 'index' %} mt-[66px] md:mt-[140.7px]{% endunless %} content-for-layout focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 

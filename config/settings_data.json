@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "current": {
     "logo": "shopify://shop_images/LOGO_WB_4_4x_c2d5cd98-1ce5-4fbc-a89a-4a3c0930e719.png",
@@ -145,7 +136,7 @@
     "color_schemes": {
       "background-1": {
         "settings": {
-          "background": "#676359",
+          "background": "#121212",
           "background_gradient": "",
           "text": "#f2f1ea",
           "button": "#d9d8d1",
@@ -222,7 +213,7 @@
       },
       "scheme-23aef66b-eada-42a1-827b-461782090a5b": {
         "settings": {
-          "background": "#676359",
+          "background": "#121212",
           "background_gradient": "",
           "text": "#0b0b0a",
           "button": "#d9d8d1",
@@ -244,7 +235,7 @@
       },
       "scheme-6a0ee6f5-f896-41ad-8484-b9f3d02f0e1b": {
         "settings": {
-          "background": "#676359",
+          "background": "#121212",
           "background_gradient": "",
           "text": "#f2f1ea",
           "button": "#d9d8d1",
@@ -289,6 +280,17 @@
       "scheme-8a9d8c79-454b-4930-84cf-f4ee19886830": {
         "settings": {
           "background": "#ffffff",
+          "background_gradient": "",
+          "text": "#f2f1ea",
+          "button": "#d9d8d1",
+          "button_label": "#2c2a2b",
+          "secondary_button_label": "#d9d8d1",
+          "shadow": "#121212"
+        }
+      },
+      "scheme-b0adea02-59a5-494b-9e33-7c1a1f00bb58": {
+        "settings": {
+          "background": "#121212",
           "background_gradient": "",
           "text": "#f2f1ea",
           "button": "#d9d8d1",
